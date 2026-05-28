@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cargando...</title>
+
+    <script src="https://meet.jit.si/external_api.js"></script>
+    <style>
+        :root {
+            --bg-deep: #080b1f;
+            --bg-royal: #1b2a6b;
+            --accent-cyan: #22d3ee;
+            --accent-fuchsia: #f43f8b;
+            --accent-amber: #fbbf24;
+            --text-main: #f8fafc;
+            --text-soft: #cbd5e1;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background:
+                radial-gradient(circle at 12% 18%, rgba(34, 211, 238, 0.35), transparent 28%),
+                radial-gradient(circle at 84% 10%, rgba(244, 63, 139, 0.34), transparent 30%),
+                radial-gradient(circle at 78% 88%, rgba(251, 191, 36, 0.22), transparent 26%),
+                linear-gradient(135deg, var(--bg-deep) 0%, var(--bg-royal) 52%, #111827 100%);
+            color: var(--text-main);
+            text-align: center;
+            padding: 34px 16px;
+            margin: 0;
+            min-height: 100vh;
+            box-sizing: border-box;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .page-shell {
+            width: min(100%, 1260px);
+        }
+
+        .header-container {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.06));
+            padding: 16px 30px;
+            border-radius: 18px;
+            display: inline-block;
+            margin-bottom: 22px;
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            box-shadow:
+                0 18px 46px rgba(2, 6, 23, 0.42),
+                inset 0 1px 0 rgba(255, 255, 255, 0.18);
+        }
+
+        #titulo-app {
+            color: var(--text-main);
+            margin: 0;
+            font-size: clamp(22px, 4vw, 34px);
+            text-transform: uppercase;
+            letter-spacing: 0;
+            text-shadow: 0 0 24px rgba(34, 211, 238, 0.55);
+        }
+
+        .brand-banner {
+            width: min(92%, 1180px);
+            margin: 0 auto 14px;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+        }
+
+        .jitsi-logo-card {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 20px 12px 14px;
+            border-radius: 16px;
+            background:
+                linear-gradient(135deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.04)),
+                rgba(2, 6, 23, 0.78);
+            border: 1px solid rgba(34, 211, 238, 0.62);
+            box-shadow:
+                0 16px 36px rgba(2, 6, 23, 0.48),
+                0 0 30px rgba(34, 211, 238, 0.42),
+                inset 0 1px 0 rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(14px);
+        }
+
+        .brand-mark {
+            position: relative;
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background:
+                radial-gradient(circle at 32% 24%, rgba(248, 250, 252, 0.95) 0 7px, transparent 8px),
+                linear-gradient(135deg, var(--accent-cyan), var(--bg-royal) 58%, var(--accent-fuchsia));
+            box-shadow:
+                0 0 18px rgba(34, 211, 238, 0.54),
+                inset 0 1px 0 rgba(255, 255, 255, 0.28);
+            flex: 0 0 auto;
+        }
+
+        .brand-mark::before,
+        .brand-mark::after {
+            content: "";
+            position: absolute;
+            border-radius: 999px;
+            background: rgba(248, 250, 252, 0.95);
+            transform: rotate(-32deg);
+        }
+
+        .brand-mark::before {
+            width: 7px;
+            height: 25px;
+            left: 15px;
+            top: 13px;
+        }
+
+        .brand-mark::after {
+            width: 7px;
+            height: 18px;
+            left: 25px;
+            top: 19px;
+        }
+
+        .brand-name {
+            color: var(--text-main);
+            font-size: clamp(28px, 4vw, 42px);
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: 0;
+            text-transform: lowercase;
+            text-shadow:
+                0 0 18px rgba(34, 211, 238, 0.52),
+                0 2px 18px rgba(2, 6, 23, 0.62);
+        }
+
+        #jitsi-container {
+            width: min(92%, 1180px);
+            height: min(68vh, 680px);
+            min-height: 460px;
+            margin: 0 auto;
+            border: 1px solid rgba(34, 211, 238, 0.55);
+            border-radius: 18px;
+            box-shadow:
+                0 28px 80px rgba(2, 6, 23, 0.72),
+                0 0 0 1px rgba(244, 63, 139, 0.18),
+                0 0 44px rgba(34, 211, 238, 0.22);
+            overflow: hidden;
+            background:
+                linear-gradient(135deg, rgba(8, 11, 31, 0.95), rgba(17, 24, 39, 0.95));
+        }
+
+        @media (max-width: 720px) {
+            body { padding: 22px 10px; }
+            .header-container {
+                width: calc(100% - 20px);
+                padding: 16px 14px;
+                box-sizing: border-box;
+            }
+            .brand-banner {
+                width: 100%;
+                justify-content: center;
+                margin-bottom: 14px;
+            }
+            .jitsi-logo-card {
+                padding: 12px 18px;
+            }
+            .brand-mark {
+                width: 40px;
+                height: 40px;
+                border-radius: 13px;
+            }
+            #jitsi-container {
+                width: 100%;
+                height: 70vh;
+                min-height: 420px;
+                border-radius: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="page-shell">
+        <div class="header-container">
+            <h1 id="titulo-app">PROYECTO COMPLEMENTARIO ABIERTO</h1>
+        </div>
+
+        <div class="brand-banner" aria-label="Jitsi Meet">
+            <div class="jitsi-logo-card">
+                <span class="brand-mark" aria-hidden="true"></span>
+                <span class="brand-name">jitsi</span>
+            </div>
+        </div>
+
+        <div id="jitsi-container"></div>
+    </main>
+
+    <script>
+        // Intenta traer el título dinámico
+        fetch('title.html')
+            .then(response => response.text())
+            .then(data => {
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(data, 'text/html');
+                const titleText = doc.querySelector('title').innerText;
+                document.title = titleText;
+                document.getElementById('titulo-app').innerText = "App: " + titleText;
+            }).catch(() => { 
+                document.title = "Mi Jitsi Modificado"; 
+            });
+
+        // Configuración de la API Externa de Jitsi
+        const domain = 'meet.jit.si';
+        const options = {
+            roomName: 'MiSalaDealejaMeett',
+            width: '100%',
+            height: '100%',
+            parentNode: document.querySelector('#jitsi-container'),
+            lang: 'es',
+            configOverwrite: {
+                DEFAULT_BACKGROUND: 'white', // <-- CORREGIDO: 'white' en lugar de 'whithe'
+                startWithAudioMuted: true,
+                startWithVideoMuted: true
+            },
+            interfaceConfigOverwrite: {
+                SHOW_JITSI_WATERMARK: false,
+                SHOW_WATERMARK: false
+            },
+            userInfo: {
+                displayName: '' // Opcional: Define el nombre por defecto dentro de la sala
+            }
+        };
+        
+        // Ejecución de la API
+        const api = new JitsiMeetExternalAPI(domain, options);
+    </script>
+</body>
+</html>
