@@ -78,3 +78,149 @@ $flagsImagePath: "../images/";
 @import 'plan-limit';
 
 /* Modules END */
+
+// ===================================================
+// REDISEÑO COMPLETO: VIDRIO TRANSLÚCIDO (AZUL Y BLANCO)
+// ===================================================
+
+// 1. RE-ESTRUCTURACIÓN DEL FONDO GENERAL (Espacio Profundo Azulado)
+body.welcome-page, .welcome {
+    background: #03091e !important; // Azul noche ultra profundo
+    background-image: 
+        radial-gradient(circle at 80% 20%, rgba(0, 102, 255, 0.15), transparent 60rem),
+        radial-gradient(circle at 20% 80%, rgba(0, 229, 255, 0.1), transparent 50rem) !important;
+}
+
+.welcome {
+    // Contenedor principal de la cabecera
+    .header {
+        background: transparent !important;
+        padding: 100px 0 40px 0 !important;
+
+        &::after {
+            display: none !important; // Eliminamos líneas por defecto de Jitsi
+        }
+
+        // Título "Jitsi Meet" en Blanco Puro y estilizado
+        .header-text-title {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+            font-size: 3.8rem !important;
+            font-weight: 700 !important;
+            color: #ffffff !important; // Blanco limpio
+            letter-spacing: -1px !important;
+            text-shadow: 0 4px 20px rgba(0, 102, 255, 0.3) !important; // Brillo azul sutil por detrás
+            margin-bottom: 50px !important; // Espaciado perfecto para que respire
+        }
+    }
+
+    // 2. EL GRAN PANEL DE VIDRIO (Glassmorphism)
+    #enter_room {
+        position: relative !important;
+        z-index: 10 !important;
+
+        .join-meeting-container {
+            background: rgba(255, 255, 255, 0.03) !important; // Vidrio blanco ultra suave
+            border: 1px solid rgba(255, 255, 255, 0.12) !important; // Borde blanco fino reflectivo
+            backdrop-filter: blur(20px) saturate(160%) !important;
+            -webkit-backdrop-filter: blur(20px) saturate(160%) !important;
+            border-radius: 24px !important; // Esquinas redondeadas y modernas
+            padding: 30px !important;
+            box-shadow: 
+                0 30px 60px rgba(0, 4, 20, 0.5), 
+                0 0 40px rgba(0, 102, 255, 0.15) !important; // Halo azul suave alrededor del panel
+            max-width: 750px !important; // Más ancho como en la imagen de referencia
+            margin: 0 auto !important;
+            gap: 20px !important;
+        }
+
+        // Cuadro de texto para ingresar el nombre de la sala
+        .enter-room-input {
+            background: rgba(3, 9, 30, 0.6) !important; // Fondo oscuro integrado
+            border: 1px solid rgba(0, 132, 255, 0.3) !important; // Borde azul chevere
+            color: #ffffff !important; // Texto que escribe el usuario en blanco
+            border-radius: 12px !important;
+            height: 52px !important;
+            font-size: 1rem !important;
+            padding: 0 18px !important;
+            transition: all 0.3s ease !important;
+
+            &::placeholder {
+                color: rgba(255, 255, 255, 0.4) !important; // Placeholder blanco traslúcido
+            }
+
+            &:focus {
+                border-color: #00ddff !important; // Azul brillante al dar clic
+                box-shadow: 0 0 15px rgba(0, 221, 255, 0.4) !important;
+                background: rgba(3, 9, 30, 0.8) !important;
+                outline: none !important;
+            }
+        }
+    }
+
+    // 3. BOTÓN PRINCIPAL (Azul Eléctrico Vibrante con texto Blanco)
+    button[class*="MuiButton"], 
+    button[type="button"], 
+    .welcome-page-button {
+        background: linear-gradient(135deg, #0052cc 0%, #0084ff 100%) !important; // Degradado azul espectacular
+        border-radius: 12px !important;
+        color: #ffffff !important; // Texto en blanco brillante
+        font-weight: 600 !important;
+        font-size: 0.95rem !important;
+        padding: 0 28px !important;
+        height: 52px !important;
+        border: none !important;
+        box-shadow: 0 8px 25px rgba(0, 102, 255, 0.35) !important;
+        transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+
+        &:hover {
+            background: linear-gradient(135deg, #0066ff 0%, #00a2ff 100%) !important;
+            box-shadow: 0 12px 30px rgba(0, 132, 255, 0.5) !important;
+            transform: translateY(-1px) !important;
+        }
+
+        &:active {
+            transform: translateY(0px) !important;
+        }
+    }
+
+    // 4. ELEMENTOS ORGÁNICOS INFERIORES (Las burbujas flotantes del fondo)
+    .welcome-cards-container {
+        background: transparent !important; // Deja ver el fondo fluido continuo
+        padding-top: 40px !important;
+    }
+
+    .welcome-card {
+        background: rgba(255, 255, 255, 0.04) !important;
+        border: 1px solid rgba(255, 255, 255, 0.08) !important;
+        backdrop-filter: blur(10px) !important;
+        border-radius: 30px !important; // Forma de burbuja orgánica
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2) !important;
+        transition: all 0.4s ease !important;
+
+        &:hover {
+            transform: translateY(-5px) scale(1.02);
+            border-color: rgba(0, 132, 255, 0.3) !important;
+            background: rgba(255, 255, 255, 0.06) !important;
+        }
+
+        .welcome-card-text {
+            color: rgba(255, 255, 255, 0.7) !important; // Blanco grisáceo elegante para el historial
+            font-size: 0.95rem !important;
+            padding: 35px !important;
+        }
+    }
+}
+
+// Icono de configuraciones superior (Tuerca)
+.welcome-page-settings {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: #ffffff !important;
+    border-radius: 50% !important;
+    padding: 10px !important;
+    
+    &:hover {
+        background: rgba(255, 255, 255, 0.15) !important;
+        color: #00ddff !important;
+    }
+}
