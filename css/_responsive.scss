@@ -1,18 +1,82 @@
+@media only screen and (max-width: 1100px) {
+    .welcome {
+        .welcome-nav {
+            display: none;
+        }
+
+        .welcome-feature-strip {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            width: calc(100% - 80px);
+        }
+
+        .header {
+            .header-text-title {
+                font-size: 4.75rem;
+                
+            }
+        }
+    }
+}
+
 @media only screen and (max-width: $verySmallScreen) {
     .welcome {
         display: block;
 
-        #enter_room {
-            .welcome-page-button {
-                font-size: 1rem;
-                left: 0;
-                text-align: center;
-                width: 100%;
-            }
+        .welcome-topbar {
+            left: 16px;
+            right: 16px;
+            top: 18px;
+        }
+
+        .welcome-brand {
+            font-size: 1.35rem;
+        }
+
+        .welcome-actions {
+            gap: 10px;
+        }
+
+        .welcome-language {
+            display: none;
+        }
+
+        .welcome-login {
+            font-size: 0.875rem;
+            padding: 10px 14px;
         }
 
         .header {
-            background-color: #002637;
+            background-color: #06142b;
+            min-height: auto;
+            padding: 96px 16px 36px;
+
+            .header-container {
+                align-items: stretch;
+                margin-top: 0;
+                width: 100%;
+
+                .header-text-title,
+                .header-text-subtitle,
+                .header-text-description {
+                    text-align: center;
+                }
+            }
+
+            .header-text-title {
+                font-size: 3rem;
+                gap: 12px;
+                line-height: 1;
+                margin-bottom: 16px;
+            }
+
+            .header-text-subtitle {
+                font-size: 1.25rem;
+            }
+
+            .header-text-description {
+                font-size: 1rem;
+                margin-bottom: 24px;
+            }
 
             .insecure-room-name-warning {
                 width: 100%;
@@ -22,29 +86,60 @@
                 width: 100%;
 
                 .join-meeting-container {
-                    padding: 0;
                     flex-direction: column;
-                    background: transparent;
                 }
 
                 .enter-room-input-container {
-                    padding-right: 0;
-                    margin-bottom: 10px;
+                    min-height: 58px;
+                    padding: 0 14px;
+                    width: 100%;
+                }
+
+                .enter-room-input {
+                    height: 58px;
+                }
+
+                .welcome-page-button {
+                    border-left: 0;
+                    font-size: 1rem;
+                    height: 58px;
+                    left: 0;
+                    min-width: 100%;
+                    text-align: center;
+                    width: 100%;
                 }
             }
         }
 
-        .header-text-title {
-            text-align: center;
+        .welcome-divider {
+            margin: 18px auto 16px;
+            width: 80%;
+        }
+
+        .welcome-schedule-button {
+            min-width: 100%;
+        }
+
+        .welcome-feature-strip {
+            grid-template-columns: 1fr;
+            margin-top: 24px;
+            padding: 18px;
+            position: static;
+            transform: none;
+            width: 100%;
+        }
+
+        .welcome-scroll-button {
+            display: none;
         }
 
         .welcome-cards-container {
-            padding: 0;
+            padding: 32px 12px;
         }
 
         &.without-content {
             .header {
-            height: 100%;
+                height: 100%;
             }
         }
 
@@ -53,10 +148,10 @@
         }
 
         .welcome-footer-row-block {
+            align-items: center;
             display: flex;
             flex-direction: column;
-            gap:12px;
-            align-items: center;
+            gap: 12px;
         }
     }
 }

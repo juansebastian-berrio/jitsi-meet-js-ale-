@@ -4,7 +4,17 @@ import { connect } from 'react-redux';
 import { isMobileBrowser } from '../../base/environment/utils';
 import { translate, translateToHTML } from '../../base/i18n/functions';
 import Icon from '../../base/icons/components/Icon';
-import { IconWarning } from '../../base/icons/svg';
+import {
+    IconArrowDown,
+    IconArrowRight,
+    IconCalendar,
+    IconConnection,
+    IconScreenshare,
+    IconSecurityOn,
+    IconUsers,
+    IconVideo,
+    IconWarning
+} from '../../base/icons/svg';
 import Watermarks from '../../base/react/components/web/Watermarks';
 import getUnsafeRoomText from '../../base/util/getUnsafeRoomText.web';
 import CalendarList from '../../calendar-sync/components/CalendarList.web';
@@ -202,6 +212,37 @@ class WelcomePage extends AbstractWelcomePage<IProps> {
                 id = 'welcome_page'>
                 <div className = 'header'>
                     <div className = 'header-image' />
+                    <div className = 'welcome-topbar'>
+                        <div className = 'welcome-brand'>
+                            <img
+                                alt = 'Jitsi'
+                                src = './images/jitsilogo.png' />
+                            <span>Jitsi</span>
+                        </div>
+                        <nav
+                            aria-label = 'Principal'
+                            className = 'welcome-nav'>
+                            <a href = '#'>Caracteristicas</a>
+                            <a href = '#'>Descargar</a>
+                            <a href = '#'>Precios</a>
+                            <a href = '#'>Recursos</a>
+                            <Icon src = { IconArrowDown } />
+                        </nav>
+                        <div className = 'welcome-actions'>
+                            <button
+                                className = 'welcome-language'
+                                type = 'button'>
+                                <span className = 'welcome-globe' />
+                                <span>ES</span>
+                                <Icon src = { IconArrowDown } />
+                            </button>
+                            <button
+                                className = 'welcome-login'
+                                type = 'button'>
+                                Iniciar sesion
+                            </button>
+                        </div>
+                    </div>
                     <div className = 'header-container'>
                         <div className = 'header-watermark-container'>
                             <div className = 'welcome-watermark'>
@@ -222,14 +263,19 @@ class WelcomePage extends AbstractWelcomePage<IProps> {
                             }
                         </div>
                         <h1 className = 'header-text-title'>
-                            {t('welcomepage.headerTitle')}
+                            <span>Jitsi</span>
+                            <span>Meet</span>
                         </h1>
                         <span className = 'header-text-subtitle'>
-                            {t('welcomepage.headerSubtitle')}
+                            Reuniones seguras y de alta calidad
                         </span>
+                        <p className = 'header-text-description'>
+                            Conectate, colabora y haz mas juntos,<br /> desde cualquier lugar.
+                        </p>
                         <div id = 'enter_room'>
                             <div className = 'join-meeting-container'>
                                 <div className = 'enter-room-input-container'>
+                                    <Icon src = { IconConnection } />
                                     <form onSubmit = { this._onFormSubmit }>
                                         <input
                                             aria-disabled = 'false'
@@ -239,7 +285,7 @@ class WelcomePage extends AbstractWelcomePage<IProps> {
                                             id = 'enter_room_field'
                                             onChange = { this._onRoomChange }
                                             pattern = { ROOM_NAME_VALIDATE_PATTERN_STR }
-                                            placeholder = { this.state.roomPlaceholder }
+                                            placeholder = 'Introduce el enlace de la reunion'
                                             ref = { this._setRoomInputRef }
                                             type = 'text'
                                             value = { this.state.room } />
@@ -254,10 +300,58 @@ class WelcomePage extends AbstractWelcomePage<IProps> {
                                     onClick = { this._onFormSubmit }
                                     tabIndex = { 0 }
                                     type = 'button'>
-                                    {t('welcomepage.startMeeting')}
+                                    Unirse a reunion
+                                    <Icon src = { IconArrowRight } />
                                 </button>
                             </div>
                         </div>
+                        <div className = 'welcome-divider'>
+                            <span />
+                            <strong>o</strong>
+                            <span />
+                        </div>
+                        <button
+                            className = 'welcome-schedule-button'
+                            type = 'button'>
+                            <Icon src = { IconCalendar } />
+                            Programar una reunion
+                        </button>
+                        <div className = 'welcome-feature-strip'>
+                            <div className = 'welcome-feature'>
+                                <Icon src = { IconSecurityOn } />
+                                <span>
+                                    <strong>100% de codigo abierto</strong>
+                                    <small>Privado y seguro</small>
+                                </span>
+                            </div>
+                            <div className = 'welcome-feature'>
+                                <Icon src = { IconUsers } />
+                                <span>
+                                    <strong>Sin limites</strong>
+                                    <small>de participantes</small>
+                                </span>
+                            </div>
+                            <div className = 'welcome-feature'>
+                                <Icon src = { IconVideo } />
+                                <span>
+                                    <strong>Video y audio</strong>
+                                    <small>en alta calidad</small>
+                                </span>
+                            </div>
+                            <div className = 'welcome-feature'>
+                                <Icon src = { IconScreenshare } />
+                                <span>
+                                    <strong>Funciona en todos</strong>
+                                    <small>tus dispositivos</small>
+                                </span>
+                            </div>
+                        </div>
+                        <a
+                            aria-label = 'Ver mas'
+                            className = 'welcome-scroll-button'
+                            href = '#welcome_content'>
+                            <Icon src = { IconArrowDown } />
+                        </a>
                         {this._titleHasNotAllowCharacter && (
                             <div
                                 className = 'not-allow-title-character-div'
@@ -281,6 +375,7 @@ class WelcomePage extends AbstractWelcomePage<IProps> {
                 </div>
 
                 <div className = 'welcome-cards-container'>
+                    <span id = 'welcome_content' />
                     <div className = 'welcome-card-column'>
                         <div className = 'welcome-tabs welcome-card welcome-card--blue'>
                             {this._renderTabs()}

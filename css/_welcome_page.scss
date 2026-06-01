@@ -1,12 +1,11 @@
 body.welcome-page {
-    background: inherit;
+    background: #06142b;
     overflow: auto;
-    background: linear-gradient(135deg, #0B0E14 0%, #1A1F2C 100%);
 }
 
 .welcome {
-    background-image: $welcomePageBackground;
-    background-color: #f7f9fc;
+    background: #06142b;
+    color: #fff;
     display: flex;
     flex-direction: column;
     font-family: $welcomePageFontFamily;
@@ -16,324 +15,531 @@ body.welcome-page {
 
     .header {
         background-image:
-            linear-gradient(180deg, rgba(6, 12, 24, 0.76) 0%, rgba(9, 30, 66, 0.46) 48%, rgba(6, 12, 24, 0.70) 100%),
-            radial-gradient(circle at 50% 66%, rgba(0, 163, 255, 0.28), transparent 30rem),
-            linear-gradient(90deg, rgba(0, 116, 224, 0.30), rgba(0, 195, 255, 0.08), rgba(20, 184, 166, 0.22)),
-            $welcomePageHeaderBackground;
-        background-position: center 48%;
-        background-repeat: $welcomePageHeaderBackgroundRepeat;
-        background-size: $welcomePageHeaderBackgroundSize;
-        padding: $welcomePageHeaderPadding;
-        background-color: #101828;
+            linear-gradient(90deg, rgba(4, 20, 48, 0.76) 0%, rgba(4, 20, 48, 0.62) 42%, rgba(4, 20, 48, 0.86) 100%),
+            linear-gradient(180deg, rgba(3, 12, 30, 0.72) 0%, rgba(8, 31, 70, 0.42) 48%, rgba(5, 20, 45, 0.84) 100%),
+            url('../images/virtual-background/background-2.jpg');
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+        min-height: 100dvh;
         overflow: hidden;
+        padding: 28px 40px 34px;
         position: relative;
 
-        &::after {
-            background: linear-gradient(90deg, #0074e0, #00c3ff, #14b8a6);
-            bottom: 0;
+        &::before {
+            background:
+                radial-gradient(circle at 46% 30%, rgba(57, 123, 255, 0.34), transparent 28rem),
+                linear-gradient(180deg, rgba(3, 12, 30, 0) 0%, rgba(3, 12, 30, 0.40) 72%, rgba(3, 12, 30, 0.70) 100%);
             content: '';
-            height: 4px;
-            left: 0;
+            inset: 0;
+            pointer-events: none;
             position: absolute;
-            right: 0;
+        }
+
+        &::after {
+            display: none;
+        }
+
+        .header-image,
+        .header-watermark-container,
+        .welcome-page-settings {
+            display: none;
         }
 
         .header-container {
-            display: $welcomePageHeaderContainerDisplay;
-            flex-direction: column;
-            z-index: $zindex2;
-            position: relative;
-            max-width: 688px;
-            align-items: flex-start;
-            margin: 60px 0 60px 10%;
-
-            .header-text-title,
-            .header-text-subtitle {
-                text-align: left;
-            }
-        }
-
-        .header-watermark-container {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            margin-top: calc(20px - #{$welcomePageHeaderContainerMarginTop});
-        }
-
-        .header-text-title {
-            color: $welcomePageTitleColor;
-            font-size: $welcomePageHeaderTextTitleFontSize;
-            font-weight: 600;
-            line-height: $welcomePageHeaderTextTitleLineHeight;
-            margin-bottom: $welcomePageHeaderTextTitleMarginBottom;
-            max-width: $welcomePageHeaderTitleMaxWidth;
-            opacity: $welcomePageHeaderTextTitleOpacity;
-            text-shadow: 0 6px 22px rgba(0, 0, 0, 0.34);
-        }
-
-        .header-text-subtitle {
-            color: rgba(255, 255, 255, 0.88);
-            font-size: 1.25rem;
-            font-weight: 500;
-            line-height: 1.625rem;
-            margin: 16px 0 32px 0;
-        }
-
-        .not-allow-title-character-div {
-            color: #f03e3e;
-            background-color: #fff;
-            font-size: 0.75rem;
-            font-weight: 600;
-            margin: 10px 0px 5px 0px;
-            text-align: $welcomePageHeaderTextAlign;
-            border-radius: 5px;
-            padding: 5px;
-
-            .not-allow-title-character-text {
-                float: right;
-                line-height: 1.9;
-            }
-
-            .jitsi-icon {
-                margin-right: 9px;
-                float: left;
-
-                svg {
-                    fill: #f03e3e;
-
-                    & > *:first-child {
-                        fill: none !important;
-                    }
-                }
-            }
-        }
-
-        .insecure-room-name-warning {
             align-items: center;
-            color: rgb(215, 121, 118);
-            font-weight: 600;
             display: flex;
-            flex-direction: row;
-            margin-top: 15px;
-            max-width: 480px;
-            width: $welcomePageEnterRoomWidth;
-
-            .jitsi-icon {
-                margin-right: 15px;
-
-                svg {
-                    fill: rgb(215, 121, 118);
-
-                    & > *:first-child {
-                        fill: none !important;
-                    }
-                }
-            }
-        }
-
-        ::placeholder {
-            color: #757575 !important;
-        }
-
-        #enter_room {
-            display: $welcomePageEnterRoomDisplay;
-            align-items: center;
-            max-width: 480px;
-            width: $welcomePageEnterRoomWidth;
-            z-index: $zindex2;
-            height: fit-content;
-
-            /* 1. CONTENEDOR PRINCIPAL (Barra oscura con textura de fibra de carbono) */
-            .join-meeting-container {
-                margin: $welcomePageEnterRoomMargin;
-                padding: 12px !important;
-                border: 2px solid #555555 !important;
-                border-radius: 16px !important;
-                
-                /* Genera la textura de rejilla/carbono de fondo */
-                background: #111111 linear-gradient(45deg, rgba(25,25,25,1) 25%, transparent 25%, transparent 75%, rgba(25,25,25,1) 75%, rgba(25,25,25,1)), 
-                            linear-gradient(45deg, rgba(25,25,25,1) 25%, transparent 25%, transparent 75%, rgba(25,25,25,1) 75%, rgba(25,25,25,1)) !important;
-                background-size: 4px 4px !important;
-                background-position: 0 0, 2px 2px !important;
-                
-                box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.7) !important;
-                backdrop-filter: blur(10px);
-                display: flex;
-                width: 100%;
-                text-align: left;
-                gap: 10px;
-            }
-
-            .enter-room-input-container {
-                flex-grow: 1;
-                padding-right: 0;
-
-                /* 2. EL INPUT (Fondo blanco y borde Oro Rosa metalizado) */
-                .enter-room-input {
-                    background: #ffffff !important;
-                    color: #333333 !important;
-                    border: 3px solid #C59B93 !important; /* Tono Oro Rosa */
-                    border-radius: 12px !important;
-                    box-sizing: border-box;
-                    display: inline-block;
-                    height: 50px;
-                    width: 100%;
-                    font-size: 0.95rem;
-                    padding: 0 14px;
-                    box-shadow: inset 0 1px 3px rgba(0,0,0,0.2), 0 0 10px rgba(197, 155, 147, 0.4) !important;
-                    outline: none !important;
-
-                    &.focus-visible {
-                        border-color: #dcb3aa !important;
-                        box-shadow: inset 0 1px 3px rgba(0,0,0,0.2), 0 0 15px rgba(197, 155, 147, 0.7) !important;
-                    }
-                }
-            }
-        }
-
-        #moderated-meetings {
-            max-width: calc(100% - 40px);
-            padding: 16px 0 0;
-            width: $welcomePageEnterRoomWidth;
+            flex-direction: column;
+            margin: 140px auto 0;
+            max-width: 920px;
+            position: relative;
             text-align: center;
+            width: min(100%, 920px);
+            z-index: $zindex2;
+            transform: translateY(20px);
+            padding-bottom: 220px;
+        }
+    }
 
-            a {
-                color: inherit;
-                font-weight: 600;
+    .header-text-title {
+        display: flex;
+        flex-wrap: wrap;
+        font-size: 6rem;
+        font-weight: 900;
+        gap: 24px;
+        justify-content: center;
+        line-height: 0.95;
+        margin: 0 0 22px;
+        text-shadow: 0 24px 64px rgba(0, 0, 0, 0.44);
+
+        span:first-child {
+            color: #fff;
+        }
+
+        span:last-child {
+            background: linear-gradient(135deg, #cfe0ff 0%, #3d7cff 74%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+    }
+
+    .header-text-subtitle {
+        color: #fff;
+        font-size: 1.75rem;
+        font-weight: 700;
+        line-height: 1.25;
+        margin: 0 0 14px;
+    }
+
+    .header-text-description {
+        color: rgba(236, 243, 255, 0.86);
+        font-size: 1.25rem;
+        font-weight: 500;
+        line-height: 1.45;
+        margin: 0 0 34px;
+    }
+
+    .not-allow-title-character-div {
+        background-color: rgba(255, 255, 255, 0.94);
+        border-radius: 8px;
+        color: #dc2626;
+        font-size: 0.75rem;
+        font-weight: 700;
+        margin: 12px 0 0;
+        padding: 8px 10px;
+        text-align: center;
+
+        .not-allow-title-character-text {
+            float: right;
+            line-height: 1.9;
+        }
+
+        .jitsi-icon {
+            float: left;
+            margin-right: 9px;
+
+            svg {
+                fill: #dc2626;
+
+                & > *:first-child {
+                    fill: none !important;
+                }
             }
         }
     }
 
+    .insecure-room-name-warning {
+        align-items: center;
+        color: #fecaca;
+        display: flex;
+        flex-direction: row;
+        font-weight: 700;
+        justify-content: center;
+        margin-top: 15px;
+        max-width: 620px;
+        width: 100%;
+
+        .jitsi-icon {
+            margin-right: 15px;
+
+            svg {
+                fill: #fecaca;
+
+                & > *:first-child {
+                    fill: none !important;
+                }
+            }
+        }
+    }
+
+    ::placeholder {
+        color: #7d8ca8 !important;
+    }
+
+    #enter_room {
+        align-items: center;
+        display: flex;
+        max-width: 760px;
+        width: min(100%, 760px);
+        z-index: $zindex2;
+
+        .join-meeting-container {
+            align-items: center;
+            background: rgba(255, 255, 255, 0.96);
+            border: 2px solid rgba(132, 165, 220, 0.58);
+            border-radius: 14px;
+            box-shadow: 0 22px 60px rgba(2, 12, 30, 0.40);
+            display: flex;
+            gap: 0;
+            margin: 0;
+            overflow: hidden;
+            padding: 0;
+            text-align: left;
+            width: 100%;
+        }
+
+        .enter-room-input-container {
+            align-items: center;
+            display: flex;
+            flex-grow: 1;
+            gap: 14px;
+            padding: 0 18px;
+
+            .jitsi-icon {
+                flex: 0 0 auto;
+
+                svg {
+                    fill: #8a98b7;
+                }
+            }
+
+            form {
+                flex: 1;
+            }
+
+            .enter-room-input {
+                background: transparent;
+                border: 0;
+                box-sizing: border-box;
+                color: #12203a;
+                display: inline-block;
+                font-size: 1.05rem;
+                height: 66px;
+                outline: none;
+                padding: 0;
+                width: 100%;
+
+                &:focus,
+                &.focus-visible {
+                    box-shadow: none;
+                }
+            }
+        }
+    }
+
+    #moderated-meetings {
+        color: rgba(232, 240, 255, 0.9);
+        max-width: 620px;
+        padding: 16px 0 0;
+        text-align: center;
+        width: 100%;
+
+        a {
+            color: inherit;
+            font-weight: 700;
+        }
+    }
+
+    .welcome-topbar {
+        align-items: center;
+        display: flex;
+        justify-content: space-between;
+        left: 40px;
+        position: absolute;
+        right: 40px;
+        top: 28px;
+        z-index: $zindex2;
+    }
+
+    .welcome-brand {
+        align-items: center;
+        color: #fff;
+        display: flex;
+        font-size: 1.7rem;
+        font-weight: 800;
+        gap: 9px;
+
+        img {
+            height: 28px;
+            object-fit: contain;
+            width: 28px;
+        }
+    }
+
+    .welcome-nav {
+        align-items: center;
+        display: flex;
+        gap: 46px;
+
+        a {
+            color: rgba(255, 255, 255, 0.92);
+            font-size: 1rem;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .jitsi-icon {
+            margin-left: -36px;
+
+            svg {
+                fill: #fff;
+            }
+        }
+    }
+
+    .welcome-actions {
+        align-items: center;
+        display: flex;
+        gap: 26px;
+    }
+
+    .welcome-language,
+    .welcome-login {
+        align-items: center;
+        background: transparent;
+        border: 0;
+        color: #fff;
+        cursor: pointer;
+        display: flex;
+        font-size: 1rem;
+        font-weight: 800;
+        gap: 9px;
+    }
+
+    .welcome-globe {
+        border: 2px solid #fff;
+        border-radius: 50%;
+        height: 17px;
+        position: relative;
+        width: 17px;
+
+        &::before,
+        &::after {
+            background: #fff;
+            content: '';
+            position: absolute;
+        }
+
+        &::before {
+            height: 2px;
+            left: 2px;
+            right: 2px;
+            top: 6px;
+        }
+
+        &::after {
+            bottom: 2px;
+            left: 6px;
+            top: 2px;
+            width: 2px;
+        }
+    }
+
+    .welcome-login {
+        border: 1px solid rgba(255, 255, 255, 0.32);
+        border-radius: 999px;
+        padding: 14px 34px;
+    }
+
+    .welcome-page-button {
+        align-items: center;
+        background: linear-gradient(135deg, #2d7cff 0%, #105fff 100%);
+        border: 0;
+        border-left: 1px solid rgba(4, 20, 48, 0.12);
+        color: #fff;
+        cursor: pointer;
+        display: flex;
+        font-size: 1.05rem;
+        font-weight: 800;
+        gap: 18px;
+        height: 66px;
+        justify-content: center;
+        min-width: 244px;
+        padding: 0 30px;
+        transition: filter 0.2s ease, box-shadow 0.2s ease;
+        white-space: nowrap;
+
+        .jitsi-icon svg {
+            fill: #fff;
+        }
+
+        &:focus-visible {
+            box-shadow: 0 0 0 4px rgba(83, 137, 255, 0.35);
+            outline: none;
+        }
+
+        &:hover {
+            filter: brightness(1.08);
+        }
+    }
+
+    .welcome-divider {
+        align-items: center;
+        color: #e9f1ff;
+        display: flex;
+        gap: 22px;
+        margin: 24px 0 20px;
+        width: 360px;
+
+        span {
+            background: rgba(255, 255, 255, 0.22);
+            flex: 1;
+            height: 1px;
+        }
+
+        strong {
+            font-size: 1rem;
+            font-weight: 800;
+        }
+    }
+
+    .welcome-schedule-button {
+        align-items: center;
+        background: rgba(8, 31, 70, 0.42);
+        border: 1px solid rgba(184, 205, 242, 0.42);
+        border-radius: 12px;
+        color: #fff;
+        cursor: pointer;
+        display: flex;
+        font-size: 1rem;
+        font-weight: 800;
+        gap: 18px;
+        height: 64px;
+        justify-content: center;
+        min-width: 330px;
+        padding: 0 26px;
+
+        .jitsi-icon svg {
+            fill: #8db2ff;
+        }
+    }
+
+    .welcome-feature-strip {
+        align-items: center;
+        background: rgba(7, 25, 57, 0.68);
+        border: 1px solid rgba(173, 197, 236, 0.32);
+        border-radius: 18px;
+        box-shadow: 0 22px 58px rgba(2, 12, 30, 0.34);
+        display: grid;
+        gap: 32px;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        left: 50%;
+        position: absolute;
+        bottom: 40px;
+        transform: translateX(-50%);
+        z-index: $zindex2;
+        padding: 24px 40px;
+
+        /* ================= MODIFICADO PARA HACERLO MÁS ANCHO ================= */
+        width: 90%;             /* ANTES: calc(100% - 360px) -> Ahora ocupa el 90% de la pantalla */
+        max-width: 1280px;      /* ANTES: 1120px -> Ahora permite estirarse más en monitores grandes */
+        /* ===================================================================== */
+    }
+    .welcome-feature {
+        align-items: center;
+        display: flex;
+        gap: 18px;
+        min-width: 0;
+
+        .jitsi-icon {
+            flex: 0 0 auto;
+
+            svg {
+                fill: #5d91ff;
+                height: 42px;
+                width: 42px;
+            }
+        }
+
+        span {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            min-width: 0;
+        }
+
+        strong,
+        small {
+            color: #fff;
+            line-height: 1.35;
+        }
+
+        strong {
+            font-size: 0.95rem;
+            font-weight: 900;
+        }
+
+        small {
+            font-size: 0.95rem;
+            font-weight: 500;
+            opacity: 0.9;
+        }
+    }
+
+    
     .tab-container {
+        display: flex;
+        flex-direction: column;
         font-size: 1rem;
         position: relative;
         text-align: left;
-        display: $welcomePageTabContainerDisplay;
-        flex-direction: column;
 
         .tab-content {
-            display: $welcomePageTabContentDisplay;
+            display: inherit;
+            flex-grow: 1;
             height: 250px;
             margin: 8px 0 0;
             overflow: hidden;
-            flex-grow: 1;
             position: relative;
         }
 
         .tab-buttons {
-            background-color: #3e434d;
+            background-color: #e8edf5;
             border-radius: 8px;
-            color: rgb(255, 23, 23);
+            color: #334155;
+            display: flex;
             font-size: 0.875rem;
             line-height: 1.125rem;
             margin: 4px;
-            display: $welcomePageTabButtonsDisplay;
 
             [role="tab"] {
-                background-color: #e7f0ff;
+                background-color: transparent;
+                border: 0;
                 border-radius: 8px;
+                color: inherit;
                 cursor: pointer;
-                display: $welcomePageTabDisplay;
+                display: block;
                 flex-grow: 1;
                 margin: 2px;
-                padding: 8px 0;
+                padding: 9px 0;
                 text-align: center;
-                color: inherit;
-                border: 0;
 
                 &[aria-selected="true"] {
                     background-color: #fff;
+                    box-shadow: 0 5px 14px rgba(15, 23, 42, 0.10);
+                    color: #0f172a;
+                    font-weight: 700;
                 }
             }
         }
     }
 
-    /* 3. EL BOTÓN "Iniciar la reunión" (Degradado con Neón) */
-    .welcome-page-button {
-        border: none !important;
-        font-size: 0.95rem;
-        font-weight: 700;
-        /* Degradado fluido de morado profundo a rosa encendido */
-        background: linear-gradient(135deg, #4A148C 0%, #E91E63 100%) !important; 
-        border-radius: 14px !important;
-        color: #FFFFFF !important;
-        cursor: pointer;
-        padding: 0 24px !important;
-        height: 50px !important; /* Forzado a la par del input */
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        transition: all 0.3s ease-in-out !important;
-        /* Brillo de neón exterior */
-        box-shadow: 0 0 15px #E91E63, 0 0 5px #4A148C !important;
-
-        &:focus-within {
-            outline: none !important;
-        }
-
-        /* Efecto al pasar el mouse por encima */
-        &:hover {
-            transform: scale(1.02) !important;
-            filter: brightness(1.1) !important;
-            box-shadow: 0 0 25px #FF4081, 0 0 10px #7B1FA2 !important; /* Brilla más intenso */
-        }
-    }
-
-    .welcome-page-settings {
-        background: rgba(255, 255, 255, 0.20);
-        border: 1px solid rgba(255, 255, 255, 0.18);
-        border-radius: 10px;
-        color: $welcomePageDescriptionColor;
-        padding: 4px;
-        position: absolute;
-        top: calc(35px - #{$welcomePageHeaderContainerMarginTop});
-        right: 0;
-        z-index: $zindex2;
-
-        * {
-            cursor: pointer;
-            font-size: 2rem;
-        }
-
-        .toolbox-icon {
-            height: 24px;
-            width: 24px;
-        }
-    }
-
-    .welcome-watermark {
-        position: absolute;
-        width: 100%;
-        height: 100%;
-
-        .watermark.leftwatermark {
-            width: $welcomePageWatermarkWidth;
-            height: $welcomePageWatermarkHeight;
-        }
-    }
-
-    &.without-content {
+    .without-content {
         .welcome-card {
             max-width: 100dvw;
         }
     }
 
-    &.without-footer {
+    .without-footer {
         justify-content: start;
     }
 
     .welcome-cards-container {
+        background: #06142b;
         color: #131519;
-        padding-top: 40px;
+        padding: 64px 16px 48px;
+        position: relative;
+        z-index: $zindex1;
     }
 
     .welcome-card-column {
-        display: flex;
-        justify-content: center;
-        flex-direction: column;
         align-items: center;
-        max-width: 688px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
         margin: auto;
+        max-width: 760px;
 
         > div {
             margin-bottom: 16px;
@@ -345,46 +551,47 @@ body.welcome-page {
     }
 
     .welcome-card {
-        width: 100%;
-        border-radius: 10px;
-        box-shadow: 0 10px 26px rgba(9, 30, 66, 0.08);
+        border: 1px solid rgba(15, 23, 42, 0.08);
+        border-radius: 8px;
+        box-shadow: 0 18px 44px rgba(15, 23, 42, 0.18);
         overflow: hidden;
+        width: 100%;
 
         &--dark {
-            background: #273142;
+            background: #172033;
             color: #fff;
         }
 
         &--blue {
-            background: #EAF3FF;
+            background: rgba(255, 255, 255, 0.96);
         }
 
         &--grey {
-            background: #F2F3F4;
+            background: #eef2f7;
         }
     }
 
     .welcome-footer {
-        background: #101828;
+        background: #06142b;
         color: #fff;
-        margin-top: 40px;
+        margin-top: 0;
         position: relative;
     }
 
     .welcome-footer-centered {
-        max-width: 688px;
         margin: 0 auto;
+        max-width: 760px;
     }
 
     .welcome-footer-padded {
-        padding: 0px 16px;
+        padding: 0 16px;
     }
 
     .welcome-footer-row-block {
-        display: flex;
-        justify-content: space-between;
         align-items: center;
         border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+        display: flex;
+        justify-content: space-between;
 
         &:last-child {
             border-bottom: none;
@@ -392,7 +599,7 @@ body.welcome-page {
     }
 
     .welcome-footer--row-1 {
-        padding: 40px 0 24px 0;
+        padding: 40px 0 24px;
     }
 
     .welcome-footer-row-1-text {
